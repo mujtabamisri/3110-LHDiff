@@ -1,0 +1,4 @@
+Controlled original example: Inventory
+Language: java
+Edit: modify
+References based on explicit edit identities, not tracker predictions. Group review pending.

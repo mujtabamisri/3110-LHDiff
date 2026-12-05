@@ -1,0 +1,21 @@
+[
+  {
+    "fix": "f49114dd649c34e6e7be13cc2fd60cdaa0c078f4",
+    "message": "Fix calculator bug",
+    "file": "Calculator.java",
+    "line": 4,
+    "candidate": "85f06e094e523e48e82f6e543b9a623d374264c6",
+    "baseline": "85f06e094e523e48e82f6e543b9a623d374264c6",
+    "history": [
+      {
+        "commit": "80cdac209279cde616f751aebfa90cc21d59d121",
+        "lines": [
+          4
+        ],
+        "predecessors": [
+          3
+        ]
+      }
+    ]
+  }
+]

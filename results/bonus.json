@@ -1,0 +1,146 @@
+[
+  {
+    "scenario": "operator",
+    "expected": "7c50442b39c83f01ca56d172f983bd7381122238",
+    "predictions": [
+      {
+        "fix": "ab59775c7b1fbf531559f71b108a2f7726693daa",
+        "message": "Fix calculation bug",
+        "file": "app.py",
+        "line": 2,
+        "candidate": "7c50442b39c83f01ca56d172f983bd7381122238",
+        "baseline": "7c50442b39c83f01ca56d172f983bd7381122238",
+        "history": [
+          {
+            "commit": "7c50442b39c83f01ca56d172f983bd7381122238",
+            "lines": [
+              2
+            ],
+            "predecessors": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "lhdiff_correct": true,
+    "blame_correct": true
+  },
+  {
+    "scenario": "comparison",
+    "expected": "150fbd7106111b66d2daf452c65027bcad0737ab",
+    "predictions": [
+      {
+        "fix": "5992a07c7a8512d175a3adb786746870feb72b42",
+        "message": "Fix calculation bug",
+        "file": "app.py",
+        "line": 2,
+        "candidate": "150fbd7106111b66d2daf452c65027bcad0737ab",
+        "baseline": "150fbd7106111b66d2daf452c65027bcad0737ab",
+        "history": [
+          {
+            "commit": "150fbd7106111b66d2daf452c65027bcad0737ab",
+            "lines": [
+              2
+            ],
+            "predecessors": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "lhdiff_correct": true,
+    "blame_correct": true
+  },
+  {
+    "scenario": "move",
+    "expected": "b14ac98ac6c90dcff7451dc2090b2160af4cf1ee",
+    "predictions": [
+      {
+        "fix": "221cd6dcb5661717e3b57ff7a005057476981bf0",
+        "message": "Fix calculation bug",
+        "file": "app.py",
+        "line": 3,
+        "candidate": "b14ac98ac6c90dcff7451dc2090b2160af4cf1ee",
+        "baseline": "b14ac98ac6c90dcff7451dc2090b2160af4cf1ee",
+        "history": [
+          {
+            "commit": "12bde7c402e8ff8f252c69279fa4a13aa18ba72f",
+            "lines": [
+              3
+            ],
+            "predecessors": [
+              2
+            ]
+          },
+          {
+            "commit": "b14ac98ac6c90dcff7451dc2090b2160af4cf1ee",
+            "lines": [
+              2
+            ],
+            "predecessors": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "lhdiff_correct": true,
+    "blame_correct": true
+  },
+  {
+    "scenario": "rename",
+    "expected": "5fb2a963ffcbab0038d691b3c2cfeba468bd2ebf",
+    "predictions": [
+      {
+        "fix": "76f26f4aae47801a6a381dcfa9a9059875a1809c",
+        "message": "Fix calculation bug",
+        "file": "app.py",
+        "line": 2,
+        "candidate": "fb88f6d13f437bc16bf4fe8de17b77dd5034756b",
+        "baseline": "fb88f6d13f437bc16bf4fe8de17b77dd5034756b",
+        "history": [
+          {
+            "commit": "fb88f6d13f437bc16bf4fe8de17b77dd5034756b",
+            "lines": [
+              2
+            ],
+            "predecessors": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "lhdiff_correct": false,
+    "blame_correct": false
+  },
+  {
+    "scenario": "constant",
+    "expected": "35cb5cf78f6d32cfd1a2656372706b71b02056f2",
+    "predictions": [
+      {
+        "fix": "3afabc929a0df7e08ba5b946d448e17e32c31590",
+        "message": "Fix calculation bug",
+        "file": "app.py",
+        "line": 2,
+        "candidate": "35cb5cf78f6d32cfd1a2656372706b71b02056f2",
+        "baseline": "35cb5cf78f6d32cfd1a2656372706b71b02056f2",
+        "history": [
+          {
+            "commit": "35cb5cf78f6d32cfd1a2656372706b71b02056f2",
+            "lines": [
+              2
+            ],
+            "predecessors": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "lhdiff_correct": true,
+    "blame_correct": true
+  }
+]

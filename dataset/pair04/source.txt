@@ -1,0 +1,4 @@
+Controlled original example: logging
+Language: py
+Edit: delete
+References based on explicit edit identities, not tracker predictions. Group review pending.

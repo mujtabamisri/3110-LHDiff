@@ -1,0 +1,32 @@
+test_deleted_export (test_evaluation.EvaluationTests.test_deleted_export) ... ok
+test_new_dataset (test_evaluation.EvaluationTests.test_new_dataset) ... ok
+test_add_comment (test_tracking.TrackingTests.test_add_comment) ... ok
+test_add_function (test_tracking.TrackingTests.test_add_function) ... ok
+test_add_if_statement (test_tracking.TrackingTests.test_add_if_statement) ... ok
+test_capitalization (test_tracking.TrackingTests.test_capitalization) ... ok
+test_change_if_condition (test_tracking.TrackingTests.test_change_if_condition) ... ok
+test_change_list_initial_capacity (test_tracking.TrackingTests.test_change_list_initial_capacity) ... ok
+test_change_loop (test_tracking.TrackingTests.test_change_loop) ... ok
+test_change_number (test_tracking.TrackingTests.test_change_number) ... ok
+test_change_operator (test_tracking.TrackingTests.test_change_operator) ... ok
+test_delete (test_tracking.TrackingTests.test_delete) ... ok
+test_delete_comment (test_tracking.TrackingTests.test_delete_comment) ... ok
+test_delete_function (test_tracking.TrackingTests.test_delete_function) ... ok
+test_identical (test_tracking.TrackingTests.test_identical) ... ok
+test_insert (test_tracking.TrackingTests.test_insert) ... ok
+test_insert_multiple_lines (test_tracking.TrackingTests.test_insert_multiple_lines) ... ok
+test_move_multiple_lines (test_tracking.TrackingTests.test_move_multiple_lines) ... ok
+test_multiple_changes (test_tracking.TrackingTests.test_multiple_changes) ... ok
+test_normalize (test_tracking.TrackingTests.test_normalize) ... ok
+test_rename_function (test_tracking.TrackingTests.test_rename_function) ... ok
+test_rename_variable (test_tracking.TrackingTests.test_rename_variable) ... ok
+test_reorder (test_tracking.TrackingTests.test_reorder) ... ok
+test_similarity (test_tracking.TrackingTests.test_similarity) ... ok
+test_split (test_tracking.TrackingTests.test_split) ... ok
+test_split_three_lines (test_tracking.TrackingTests.test_split_three_lines) ... ok
+test_whitespace (test_tracking.TrackingTests.test_whitespace) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.016s
+
+OK

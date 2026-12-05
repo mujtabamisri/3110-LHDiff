@@ -1,0 +1,2 @@
+# Optional acceleration; pure Python fallback is available.
+rapidfuzz>=3.0,<4

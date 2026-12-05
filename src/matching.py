@@ -2,9 +2,17 @@ from collections import Counter
 from math import sqrt
 from .candidates import context, tokens
 
+try:
+    from rapidfuzz.distance.Levenshtein import distance as fast_distance
+except ImportError:
+    fast_distance = None
+
 # Calculate the Levenshtein distance between two strings
 # Levenshtein distance -> the minimum number of single-character edits needed to transform one string into another
 def levenshtein(a: str, b: str) -> int:
+
+    if fast_distance is not None:
+        return fast_distance(a, b)
 
     # Ensure that the first string is the longer one for efficiency
     if len(a) < len(b):
