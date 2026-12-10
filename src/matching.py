@@ -69,11 +69,13 @@ def cosine(a: str, b: str) -> float:
     return dot / (norm_a * norm_b)
 
 # Use a combination of content similarity and cosine similarity to calculate an overall similarity score between two lines
-def combined(old: list[str], new: list[str], i: int, j: int) -> float:
-    return 0.6 * content_similarity(old[i], new[j]) + 0.4 * cosine(context(old, i), context(new, j))
+def combined(old: list[str], new: list[str], i: tuple[int, ...], j: tuple[int, ...]) -> float:
+    old_text = ''.join(old[k] for k in i)
+    new_text = ''.join(new[k] for k in j)
+    return 0.6 * content_similarity(old_text, new_text) + 0.4 * cosine(context(old, i), context(new, j))
 
 # Resolve the best matches between lines in the original and updated files based on the provided candidates and similarity threshold
-def resolve(old: list[str], new: list[str], candidates: dict[int, list[int]], threshold: float = 0.55) -> list[tuple[int, int, float]]:
+def resolve(old: list[str], new: list[str], candidates: dict[tuple[int, ...], list[tuple[int, ...]]], threshold: float = 0.55) -> list[tuple[tuple[int, ...], tuple[int, ...], float]]:
 
     # Create list of potential matches
     edges = []
@@ -87,22 +89,32 @@ def resolve(old: list[str], new: list[str], candidates: dict[int, list[int]], th
             # Calculate the combined similarity score for the current pair of lines
             score = combined(old, new, i, j)
 
+            #debugging
+            #print(f"Comparing old indices {i} with new indices {j}: score = {score:.4f}")
+
             # If the similarity score meets or exceeds the threshold and at least one of the lines is non-empty, 
             # add the match to the list of potential matches
-            if score >= threshold and (old[i] or new[j]):
+            if score >= threshold and (old[i[0]] or new[j[0]]):
                 edges.append((i, j, score))
 
     # Sort the potential matches to prioritize the best matches
     # 1. descending similarity scores
     # 2. absolute difference in line indices (ascending)
     # 3. line indices themselves (ascending)
-    edges.sort(key=lambda item: (-item[2], abs(item[0] - item[1]), item[0], item[1]))
+    edges.sort(key=lambda item: (-item[2], abs(item[0][0] - item[1][0]), item[0][0], item[1][0]))
 
     # Greedily select the highest-ranked non-conflicting proposals
     used_old, used_new, result = set(), set(), []
     for i, j, score in edges:
-        if i not in used_old and j not in used_new:
+
+        # Check whether ALL old and new indices are available
+        if not any(k in used_old for k in i) and not any(k in used_new for k in j):
+
+            # Store the matching proposal
             result.append((i, j, score))
-            used_old.add(i)
-            used_new.add(j)
+
+            # Mark each individual index as used
+            used_old.update(i)
+            used_new.update(j)
+
     return sorted(result)

@@ -34,11 +34,11 @@ def simhash(text: str, bits: int = 64) -> int:
 
 # Extract surrounding lines to provide additional context for a segment
 # Greater radius values yield more context, but may introduce noise
-def context(lines: list[str], index: int, radius: int = 4) -> str:
+def context(lines: list[str], index: int, radius: int = 3) -> str:
 
     # Get the lines before and after the specified index, within the given radius
-    before = lines[max(0, index - radius):index]
-    after = lines[index + 1:index + radius + 1]
+    before = lines[max(0, index[0] - radius):index[0]]
+    after = lines[index[len(index)-1] + 1:index[len(index)-1] + radius + 1]
 
     # Return a single string that combines the lines before and after the specified index, providing context for that line
     return ' '.join(before + after)
@@ -48,7 +48,7 @@ def context(lines: list[str], index: int, radius: int = 4) -> str:
 def shortlist(old: list[str], new: list[str], old_ids: list[int], new_ids: list[int], k: int = 15) -> dict[int, list[int]]:
     
     # Precompute simhash values for the all new lines and their contexts to speed up the matching process
-    new_hashes = {j: (simhash(new[j]), simhash(context(new, j))) for j in new_ids}
+    new_hashes = {j: (simhash(new[j]), simhash(context(new, tuple([j])))) for j in new_ids}
 
     # Save each line in the original file along with its context and rank potential matches from the new file based on simhash similarity
     result = {}
@@ -57,8 +57,7 @@ def shortlist(old: list[str], new: list[str], old_ids: list[int], new_ids: list[
     for i in old_ids:
 
         # Compute the simhash values for the current line and its context
-        a, ac = simhash(old[i]), simhash(context(old, i))
-
+        a, ac = simhash(old[i]), simhash(context(old, tuple([i])))
         # Rank potential matches from the new file based on simhash similarity, considering both the line and its context
         ranked = sorted(new_ids, key=lambda j: (
 
@@ -74,5 +73,5 @@ def shortlist(old: list[str], new: list[str], old_ids: list[int], new_ids: list[
         ))
 
         # Store the top k ranked matches for the current line in the result dictionary
-        result[i] = ranked[:k]
+        result[tuple([i])] = [tuple([j]) for j in ranked[:k]]
     return result

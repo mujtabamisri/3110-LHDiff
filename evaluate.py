@@ -29,7 +29,7 @@ def evaluate(root, threshold=0.55, include_unchecked=False):
             raise ValueError(f'Unknown XML format: {xml}')
         for old, new, expected in pairs:
             a, b = read_lines(old), read_lines(new)
-            predictions = {r['old']: r['new'] or [-1] for r in track(a,b,threshold) if r['old'] is not None}
+            predictions = {old_index: r['new'] or [-1] for r in track(a, b, threshold) if r['old'] is not None for old_index in r['old']}
             for i,j in expected:
                 if not 1 <= i <= len(a) or not (j == -1 or 1 <= j <= len(b)):
                     raise ValueError(f'Invalid reference {xml}: {i}, {j}')

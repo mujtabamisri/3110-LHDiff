@@ -7,7 +7,7 @@ def print_report(rows: list[dict]) -> None:
     print('OLD LINE -> NEW LINE(S) | STATUS | SCORE')
     print('-' * 54)
     for row in rows:
-        old = '-' if row['old'] is None else str(row['old'])
+        old = '-' if row['old'] is None else ','.join(map(str, row['old']))
         new = ','.join(map(str, row['new'])) or '-1'
         print(f"{old:>8} -> {new:<12} | {row['type']:<9} | {row['score']:.4f}")
 
