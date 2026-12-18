@@ -1,47 +1,62 @@
+from functools import lru_cache
 from collections import Counter
 from math import sqrt
 from .candidates import context, tokens
 
-# Calculate the Levenshtein distance between two strings
-# Levenshtein distance -> the minimum number of single-character edits needed to transform one string into another
+# Calculate exact Levenshtein distance using bit-vector operations
+@lru_cache(maxsize=100_000)
 def levenshtein(a: str, b: str) -> int:
 
-    # Ensure that the first string is the longer one for efficiency
-    if len(a) < len(b):
+    if a == b:
+        return 0
+
+    if len(a) > len(b):
         a, b = b, a
 
-    # Initialize the previous row of the dynamic programming table
-    previous = list(range(len(b) + 1))
+    if not a:
+        return len(b)
 
-    # Iterate through each character in the first string
-    for i, char_a in enumerate(a, 1):
+    # Store character positions as bit masks
+    masks = {}
 
-        # Initialize the current row of the dynamic programming table
-        current = [i]
+    for i, char in enumerate(a):
+        masks[char] = masks.get(char, 0) | (1 << i)
 
-        # Iterate through each character in the second string
-        for j, char_b in enumerate(b, 1):
+    positive = ~0
+    negative = 0
+    distance = len(a)
+    last = 1 << (len(a) - 1)
 
-            # Calculate the cost of edits
-            # current[-1] + 1 -> insertion
-            # previous[j] + 1 -> deletion
-            # previous[j-1] + (char_a != char_b) -> substitution
-            current.append(min(current[-1] + 1, previous[j] + 1,
-                               previous[j-1] + (char_a != char_b)))
+    # Calculate edit distance using bit operations
+    for char in b:
+        equal = masks.get(char, 0)
+        vertical = equal | negative
 
-        # Update the previous row to be the current row for the next iteration
-        previous = current
+        horizontal = (
+            ((equal & positive) + positive) ^ positive
+        ) | equal
 
-    # Return the last value in the previous row, which represents the Levenshtein distance
-    return previous[-1]
+        ph = negative | ~(horizontal | positive)
+        mh = positive & horizontal
 
-# Calculate the content similarity between two strings based on the Levenshtein distance
+        distance += bool(ph & last) - bool(mh & last)
+
+        ph = (ph << 1) | 1
+        mh <<= 1
+
+        positive = mh | ~(vertical | ph)
+        negative = ph & vertical
+
+    return distance
+
+# Calculate content similarity using Levenshtein distance
 def content_similarity(a: str, b: str) -> float:
     length = max(len(a), len(b))
     return 1.0 if length == 0 else 1 - levenshtein(a, b) / length
 
 # Calculate the cosine similarity between two strings based on their token counts
 # Cosine similarity -> treat tokens as vectors in a high-dimensional space and compute the cosine of the angle between them
+@lru_cache(maxsize=20_000)
 def cosine(a: str, b: str) -> float:
 
     # Get the token counts for both strings using the Counter class

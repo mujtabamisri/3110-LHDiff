@@ -1,0 +1,10 @@
+{
+  "total": 286,
+  "correct": 248,
+  "incorrect": 38,
+  "accuracy": 86.7132867132867,
+  "pairs": 27,
+  "skipped": [
+    "DoubleCache.xml: version 2 unchecked"
+  ]
+}

@@ -68,3 +68,58 @@ def detect_splits(old: list[str], new: list[str], remaining_old: list[int], rema
             used_old.add(i)
             used_new.update(parts)
     return sorted(result)
+
+# Detect multiple original lines that have been merged into one new line
+def detect_merges(old: list[str], new: list[str],
+                  remaining_old: list[int],
+                  remaining_new: list[int],
+                  max_span: int = 8) -> list:
+
+    available = set(remaining_old)
+    proposals = []
+
+    # Store unmatched new lines for quick comparison
+    targets = {}
+
+    for j in remaining_new:
+        if new[j]:
+            targets.setdefault(new[j], []).append(j)
+
+    # Combine consecutive unmatched original lines
+    for start in remaining_old:
+        parts = []
+        combined = ""
+
+        for i in range(start, min(start + max_span, len(old))):
+
+            if i not in available or not old[i]:
+                break
+
+            parts.append(i)
+            combined += old[i]
+
+            # A merge must contain at least two original lines
+            if len(parts) >= 2:
+                for j in targets.get(combined, []):
+                    proposals.append((tuple(parts), j, 1.0))
+
+    # Prioritize longer matches and nearby line positions
+    proposals.sort(key=lambda x: (
+        -len(x[0]),
+        abs(x[0][0] - x[1]),
+        x[0][0],
+        x[1]
+    ))
+
+    used_old = set()
+    used_new = set()
+    result = []
+
+    # Select matches without reusing already matched lines
+    for parts, j, score in proposals:
+        if not used_old.intersection(parts) and j not in used_new:
+            result.append((parts, j, score))
+            used_old.update(parts)
+            used_new.add(j)
+
+    return result

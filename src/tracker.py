@@ -2,7 +2,7 @@ from .preprocessing import normalized_lines
 from .unchanged import unchanged_matches
 from .candidates import shortlist
 from .matching import resolve
-from .splits import detect_splits
+from .splits import detect_splits, detect_merges
 
 # Takes two lists of raw lines (old and new) and a similarity threshold
 # Returns a list of dictionaries representing the line tracking results
@@ -23,6 +23,26 @@ def track(old_raw: list[str], new_raw: list[str], threshold: float = 0.55) -> li
     used_new = {j for _, j in exact}
 
     # Identify lines that have not yet been matched in either file
+    remaining_old = [i for i in range(len(old)) if i not in used_old]
+    remaining_new = [j for j in range(len(new)) if j not in used_new]
+
+        # Detect multiple original lines merged into one new line
+    merges = detect_merges(old, new, remaining_old, remaining_new)
+
+    # Record each original line separately to preserve the mapping format
+    for indices, j, score in merges:
+        used_old.update(indices)
+        used_new.add(j)
+
+        for i in indices:
+            result.append({
+                'old': i + 1,
+                'new': [j + 1],
+                'type': 'merged',
+                'score': round(score, 4)
+            })
+
+    # Recalculate unmatched lines after merge detection
     remaining_old = [i for i in range(len(old)) if i not in used_old]
     remaining_new = [j for j in range(len(new)) if j not in used_new]
 

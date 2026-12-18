@@ -1,0 +1,4 @@
+Controlled original example: checkout
+Language: py
+Edit: combined
+References based on explicit edit identities, not tracker predictions. Group review pending.

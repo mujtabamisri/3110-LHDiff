@@ -34,7 +34,7 @@ def simhash(text: str, bits: int = 64) -> int:
 
 # Extract surrounding lines to provide additional context for a segment
 # Greater radius values yield more context, but may introduce noise
-def context(lines: list[str], index: int, radius: int = 4) -> str:
+def context(lines: list[str], index: int, radius: int = 3) -> str:
 
     # Get the lines before and after the specified index, within the given radius
     before = lines[max(0, index - radius):index]
