@@ -128,8 +128,8 @@ The line-tracking process consists of the following stages:
 
 1. Preprocess source code by normalizing whitespace.
 2. Identify unchanged lines using SequenceMatcher.
-3. Detect potential line splits.
-4. Detect merged lines in the remaining unmatched lines.
+3. Detect potential merged lines.
+4. Detect line splits in the remaining unmatched lines.
 5. Generate candidates using SimHash and Hamming distance.
 6. Select up to 15 candidates for similarity comparison.
 7. Calculate content and context similarity.

@@ -26,7 +26,7 @@ def track(old_raw: list[str], new_raw: list[str], threshold: float = 0.55) -> li
     remaining_old = [i for i in range(len(old)) if i not in used_old]
     remaining_new = [j for j in range(len(new)) if j not in used_new]
 
-        # Detect multiple original lines merged into one new line
+    # Detect multiple original lines merged into one new line
     merges = detect_merges(old, new, remaining_old, remaining_new)
 
     # Record each original line separately to preserve the mapping format
