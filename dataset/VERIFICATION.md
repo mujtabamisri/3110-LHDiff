@@ -80,17 +80,23 @@ No corrections to the expected XML mappings were required.
 
 ## Final Evaluation Results
 
-After updating the verification status, the evaluation script
-and automated unit tests were executed again.
+Following the final implementation improvements, the evaluation
+script and automated unit tests were executed again on
+December 18, 2026.
 
-|        Measurement          | Result |
+| Measurement                 | Result |
 |-----------------------------|-------:|
-| Evaluated file pairs        | 25     |
-| Total mappings              | 133    |
-| Correct mappings            | 133    |
-| Incorrect mappings          | 0      |
-| Accuracy                    | 100%   |
-| Automated unit tests passed | 27/27  |
+| Evaluated file pairs        |     25 |
+| Total mappings              |    133 |
+| Correct mappings            |    133 |
+| Incorrect mappings          |      0 |
+| Accuracy                    |   100% |
+| Automated unit tests passed |  30/30 |
+
+The contributed dataset maintained its original accuracy
+of 100% after the implementation improvements, including
+merge detection, optimized similarity calculations and
+parallel evaluation.
 
 ## Dataset Limitations
 
@@ -103,4 +109,10 @@ it does not mean that the algorithm will achieve the same
 accuracy on larger or more complex real-world source files.
 
 The professor's Eclipse dataset provides a more challenging
-evaluation, on which the algorithm achieved 85.31% accuracy.
+evaluation, on which the original implementation achieved
+85.31% accuracy and the final implementation achieved
+86.71% accuracy.
+
+The context radius was adjusted using the instructor dataset,
+so this improvement does not establish better accuracy on
+unseen datasets.
