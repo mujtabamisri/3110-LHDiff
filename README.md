@@ -807,9 +807,10 @@ and provide opportunities for future improvements.
 
 ## Course Information
 
-| Information | Details                          |
-|-------------|----------------------------------|
-| Course      | COMP 3110                        |
-| Institution | University of Windsor            |
-| Project     | LHDiff Source Code Line Tracking |
-| Semester    | Fall 2026                        |
+| Information | Details                                                                        |
+|-------------|--------------------------------------------------------------------------------|
+| Course      | COMP 3110                                                                      |
+| Institution | University of Windsor                                                          |
+| Project     | LHDiff Source Code Line Tracking                                               |
+| Semester    | Fall 2026                                                                      |
+| Team        | Mujtaba Ali Misri, Ava Patey, Leonardo Sato, Mudasir Qureshi, Michell Marchenko|
