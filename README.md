@@ -552,7 +552,7 @@ All 30 tests passed during the recorded Windows testing.
 | Passed         |            30 |
 | Failed         |             0 |
 | Errors         |             0 |
-| Execution time | 0.029 seconds |
+| Execution time | 0.027 seconds |
 | Pass rate      |       100.00% |
 
 Three additional tests were introduced specifically
